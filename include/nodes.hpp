@@ -64,5 +64,21 @@ private:
     std::vector<IPackageReceiver*> receivers_; // Lista potencjalnych odbiorców
 };
 
+class Ramp : public PackageSender {
+public:
+    // Konstruktor: przyjmuje ID oraz interwał dostawy (di)
+    Ramp(ElementID id, TimeOffset di) : id_(id), di_(di) {}
+
+    // Metoda generująca nową paczkę i umieszczająca ją w buforze PackageSender
+    void deliver_goods(Time t);
+
+    // Gettery zgodne ze schematem UML
+    TimeOffset get_delivery_interval() const { return di_; }
+    ElementID get_id() const { return id_; }
+
+private:
+    ElementID id_;
+    TimeOffset di_;
+};
 
 #endif //NETSIM_NODES_HPP

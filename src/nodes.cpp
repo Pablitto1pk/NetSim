@@ -17,3 +17,15 @@ void PackageSender::send_package() {
         buffer_.reset();
     }
 }
+
+void Ramp::deliver_goods(Time t) {
+    // Sprawdzamy, czy aktualny czas t odpowiada momentowi dostawy.
+    // Dostawa następuje w t=1, oraz w każdym t = 1 + n * di.
+    // Czyli (t-1) % di == 0.
+    if ((t - 1) % di_ == 0) {
+        // Tworzymy nową paczkę (klasa Package automatycznie nada jej ID)
+        Package p;
+        // Przekazujemy do bufora chronionego w PackageSender
+        push_package(std::move(p));
+    }
+}
